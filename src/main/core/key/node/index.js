@@ -8,6 +8,10 @@ const {
 
 module.exports = class Key {
 
+    static get engine() {
+        return 'leveldown'
+    }
+
     static get db() {
         return ROOT_DB_DIR
     }
