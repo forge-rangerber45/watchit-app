@@ -1,15 +1,16 @@
 // @mui
 import Box from '@mui/material/Box';
 //
-import Image from '../image';
+import Image, { ImageRatio } from '../image';
 
 // ----------------------------------------------------------------------
 
-type Props = {
+export interface SingleFilePreviewProps {
   imgUrl?: string;
-};
+  ratio?: ImageRatio;
+}
 
-export default function SingleFilePreview({ imgUrl = '' }: Props) {
+export default function SingleFilePreview({ imgUrl = '', ratio }: SingleFilePreviewProps) {
   return (
     <Box
       sx={{
@@ -29,6 +30,7 @@ export default function SingleFilePreview({ imgUrl = '' }: Props) {
           height: 1,
           borderRadius: 1,
         }}
+        ratio={ratio}
       />
     </Box>
   );
