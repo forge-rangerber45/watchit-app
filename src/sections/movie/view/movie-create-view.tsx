@@ -10,7 +10,6 @@ import { useSettingsContext } from 'src/components/settings';
 import { IconChevronLeft } from '@tabler/icons-react';
 import MovieNewWizard from '../movie-new-wizard';
 import Header from '../../../layouts/dashboard/header';
-import Iconify from '../../../components/iconify';
 import Label from '../../../components/label';
 import { useResponsive } from '../../../hooks/use-responsive';
 
@@ -42,11 +41,11 @@ export default function MovieCreateView() {
         >
           <IconButton disableRipple>
             <IconChevronLeft size={20} />
-            <Typography sx={{ ml: 1 }} variant='subtitle2'>Esc</Typography>
+            <Typography sx={{ ml: 1 }} variant='subtitle2'>Back</Typography>
           </IconButton>
 
 
-          {mdUp && <Label sx={{ px: 0.75, mr: 1, fontSize: 12, color: 'text.secondary' }}>⌘K</Label>}
+          {mdUp && <Label sx={{ px: 0.75, mr: 1, fontSize: 12, color: 'text.secondary' }}>Esc</Label>}
         </Button>
         <Typography variant="h6" sx={{ ml: 2 }}>
           New movie
