@@ -3,9 +3,11 @@ import { formatUnits, Address } from 'viem';
 import MMCAbi from '@src/config/abi/MMC.json';
 import { GLOBAL_CONSTANTS } from '@src/config-global.ts';
 import { publicClient } from '@src/clients/viem/publicClient.ts';
+import { useSelector } from 'react-redux';
 
 export function useGetBalance(address?: Address) {
   const [balance, setBalance] = useState<number | null>(null);
+  const blockchainEvents = useSelector((state: any) => state.blockchainEvents.events);
 
   const fetchBalance = useCallback(async () => {
     if (!address) return;
@@ -28,7 +30,7 @@ export function useGetBalance(address?: Address) {
 
   useEffect(() => {
     fetchBalance();
-  }, [fetchBalance]);
+  }, [fetchBalance, address, blockchainEvents]);
 
   return { balance, refetch: fetchBalance };
 }
