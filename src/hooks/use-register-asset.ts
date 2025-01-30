@@ -62,16 +62,14 @@ export const useRegisterAsset = (): UseRegisterAssetHook => {
 
     try {
       const toAddress = sessionData?.profile?.ownedBy.address;
-      // const asset = BigInt(assetId).toString(10)
-      const asset = assetId.replace(/^f0/, '0x');
       if (!toAddress) {
         throw new Error('The active account address was not found in the session.');
       }
 
       const registerAssetData = encodeFunctionData({
         abi: AssetOwnershipAbi.abi,
-        functionName: 'registerAsset',
-        args: [toAddress, asset],
+        functionName: 'register',
+        args: [toAddress, assetId],
       });
 
       const calls = [
