@@ -30,11 +30,6 @@ export const useCreateCampaign = (): UseCreateCampaignHook => {
   const { isAuthenticated, logout } = useAccountSession();
 
   const initializeCampaign = ({ policy, expiration, description }: CreateCampaignParams) => {
-    console.log('hello create campaign')
-    console.log(GLOBAL_CONSTANTS.CAMPAIGN_SUBSCRIPTION_TPL_ADDRESS)
-    console.log(policy)
-    console.log(expiration)
-    console.log(description)
     return encodeFunctionData({
       abi: CampaignRegistryAbi.abi,
       functionName: 'createCampaign',
@@ -62,6 +57,11 @@ export const useCreateCampaign = (): UseCreateCampaignHook => {
       setLoading(false);
       throw new Error('Invalid Web3Auth session');
     }
+
+    console.log('hello create')
+    console.log(policy)
+    console.log(expiration)
+    console.log(description)
 
     try {
       const campaignData = initializeCampaign({ policy, expiration, description });
